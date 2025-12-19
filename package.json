@@ -20,13 +20,18 @@
       },
       {
         "command": "cursorDown",
-        "key": "j",
+        "key": "n",
         "when": "editorTextFocus && myExt.isNavMode"
       },
       {
         "command": "cursorUp",
-        "key": "f",
+        "key": "u",
         "when": "editorTextFocus && myExt.isNavMode"
+      },
+      {
+        "command": "workbench.action.terminal.toggleTerminal",
+        "key": "`",
+        "when": "myExt.isNavMode"
       },
       {
         "command": "cursorRight",
@@ -35,12 +40,22 @@
       },
       {
         "command": "cursorLeft",
-        "key": "d",
+        "key": "j",
         "when": "editorTextFocus && myExt.isNavMode"
       },
       {
-        "command": "cursorWordLeft",
-        "key": "shift+d",
+        "command": "cursorWordLeftSelect",
+        "key": "shift+j",
+        "when": "editorTextFocus && myExt.isNavMode"
+      },
+      {
+        "command": "cursorWordRightSelect",
+        "key": "shift+k",
+        "when": "editorTextFocus && myExt.isNavMode"
+      },
+      {
+        "command": "actions.find",
+        "key": "/",
         "when": "editorTextFocus && myExt.isNavMode"
       },
       {

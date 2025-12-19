@@ -39,9 +39,14 @@ export function activate(context: vscode.ExtensionContext) {
 	},null,context.subscriptions);
 
 	const blockTyping = vscode.commands.registerCommand('myExt.blockTyping', () => {
-		// Do nothing to block typing
+		// Intentionally swallow typed characters while in nav mode.
 	});
 	context.subscriptions.push(blockTyping);
+
+	const noop = vscode.commands.registerCommand('myExt.noop', () => {
+		// Intentionally do nothing.
+	});
+	context.subscriptions.push(noop);
 
 	// const left  = vscode.commands.registerCommand('moveLeft', () =>{
 		
