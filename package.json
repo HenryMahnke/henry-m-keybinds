@@ -57,11 +57,6 @@
         "command": "actions.find",
         "key": "/",
         "when": "editorTextFocus && myExt.isNavMode"
-      },
-      {
-      "command": "myExt.blockTyping",
-      "key": "type", 
-      "when": "editorTextFocus && myExt.isNavMode"
       }
     ],
     "commands": [

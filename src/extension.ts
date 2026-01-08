@@ -11,6 +11,17 @@ export function activate(context: vscode.ExtensionContext) {
 
 	let isNavMode = false;
 
+	// Store the original type command
+	const originalTypeCommand = vscode.commands.registerCommand('type', (args: { text: string }) => {
+		if (isNavMode) {
+			// Block typing when in nav mode
+			return;
+		}
+		// When not in nav mode, execute the default type command
+		vscode.commands.executeCommand('default:type', args);
+	});
+	context.subscriptions.push(originalTypeCommand);
+
 	const toggleCommand = vscode.commands.registerCommand('nav-mode-toggle',async() =>{
 		isNavMode = !isNavMode
 		const editor = vscode.window.activeTextEditor;
@@ -38,28 +49,6 @@ export function activate(context: vscode.ExtensionContext) {
 		}
 	},null,context.subscriptions);
 
-	const blockTyping = vscode.commands.registerCommand('myExt.blockTyping', () => {
-		// Intentionally swallow typed characters while in nav mode.
-	});
-	context.subscriptions.push(blockTyping);
 
-	const noop = vscode.commands.registerCommand('myExt.noop', () => {
-		// Intentionally do nothing.
-	});
-	context.subscriptions.push(noop);
-
-	// const left  = vscode.commands.registerCommand('moveLeft', () =>{
-		
-	// })
-	// context.subscriptions.push(startOfWork);
-	// const disposable = vscode.commands.registerCommand('henry-m-keybinds.henryKeybinds', () => {
-	// 	// The code you place here will be executed every time your command is executed
-	// 	// Display a message box to the user
-	// 	vscode.window.showInformationMessage('Henry, your keybinds are active');
-	// });
-
-	// context.subscriptions.push(disposable);
 }
 
-// This method is called when your extension is deactivated
-export function deactivate() {}
